@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "weeklyfixture",
+  "permissions": {
+    "redis": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "thesportsdb.com"
+      ]
+    }
+  },
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "weeklyfixture",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Sync fixtures now",
+        "description": "Fetch the latest Super Lig matchweek",
+        "location": [
+          "post",
+          "subreddit"
+        ],
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/sync-fixtures"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "weeklySuperLigSync": {
+        "endpoint": "/internal/cron/weekly-sync",
+        "cron": "0 6 * * 1",
+        "data": {
+          "season": "2025-2026"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "weeklyfixture_dev"
+  }
+}
